@@ -28,6 +28,8 @@ export interface DispatchDeps {
   runBudgetMs?: number;
   /** Per-attempt timeout. */
   timeoutMs?: number;
+  /** Base wait between outbox-claim retries after a transport failure. Default 500ms. */
+  claimRetryMs?: number;
   report?: (e: unknown, scope: string) => void;
 }
 
@@ -47,6 +49,8 @@ const PAID = ["team", "company"];
 const CONCURRENCY = 8;
 const DELIVERY_BATCH = 50;
 const OUTBOX_BATCH = 100;
+const CLAIM_ATTEMPTS = 3;
+const CLAIM_RETRY_MS = 500;
 const RUN_BUDGET_MS = 45_000;
 const MEETING_COLS = "id,title,status,started_at,ended_at,lang,updated_at,deleted_at,owner_id,org_id,visibility";
 
@@ -60,8 +64,23 @@ export async function runDispatch(deps: DispatchDeps): Promise<DispatchResult> {
   return result;
 }
 
-async function createDeliveries({ admin, now = Date.now, report }: DispatchDeps, result: DispatchResult) {
-  const claimed = await admin.rpc("webhook_claim_outbox", { p_limit: OUTBOX_BATCH });
+/**
+ * Claims a batch of due outbox rows. A transport failure (the request never got
+ * an answer from Postgres: supabase-js reports it as "TypeError: fetch failed"
+ * with an empty code) is retried, since nothing was claimed. A database error
+ * (a PostgREST code) is returned at once. See incident 164684014.
+ */
+async function claimOutbox(admin: SupabaseClient, retryMs: number) {
+  for (let attempt = 1; ; attempt++) {
+    const claimed = await admin.rpc("webhook_claim_outbox", { p_limit: OUTBOX_BATCH });
+    const transport = !!claimed.error && !claimed.error.code;
+    if (!transport || attempt >= CLAIM_ATTEMPTS) return claimed;
+    await new Promise((resolve) => setTimeout(resolve, retryMs * attempt));
+  }
+}
+
+async function createDeliveries({ admin, now = Date.now, report, claimRetryMs = CLAIM_RETRY_MS }: DispatchDeps, result: DispatchResult) {
+  const claimed = await claimOutbox(admin, claimRetryMs);
   if (claimed.error) throw new Error(`claim outbox: ${claimed.error.message}`);
   const rows = (claimed.data ?? []) as (OutboxRow & { owner_id: string | null; org_id: string | null; visibility: string | null; snapshot: ApiMeetingRow | null })[];
 

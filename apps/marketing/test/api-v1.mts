@@ -231,7 +231,51 @@ export async function runApiV1Tests(ok: Ok) {
   await runDispatcherTests(ok);
 }
 
+// Incident 164684014: a Supabase transport failure while claiming the outbox
+// (supabase-js reports it as "TypeError: fetch failed", with no PostgREST code)
+// must be retried, not abort the whole minute's dispatch run.
+async function runClaimRetryTests(ok: Ok) {
+  let claimCalls = 0;
+  const from = () => {
+    const q: any = {};
+    for (const fn of ["delete", "neq", "lt"]) q[fn] = () => q;
+    q.then = (a: any, b: any) => Promise.resolve({ error: null, data: null }).then(a, b);
+    return q;
+  };
+  const admin = {
+    rpc: (name: string) => {
+      if (name !== "webhook_claim_outbox") return Promise.resolve({ data: [], error: null });
+      claimCalls++;
+      if (claimCalls === 1) return Promise.resolve({ data: null, error: { message: "TypeError: fetch failed", code: "", details: "", hint: "" } });
+      return Promise.resolve({ data: [], error: null });
+    },
+    from,
+  } as never;
+  let outcome = "";
+  try {
+    const r = await runDispatch({ admin, claimRetryMs: 0, send: async () => ({ status: 200 }), lookup: async () => [{ address: "93.184.216.34" }] } as any);
+    outcome = `resolved events=${r.events}`;
+  } catch (e) {
+    outcome = `threw ${(e as Error).message}`;
+  }
+  ok("claim: a transport failure on the outbox claim is retried and the run completes", outcome === "resolved events=0" && claimCalls === 2,
+    `claimCalls=${claimCalls} outcome=${outcome}`);
+
+  // A PostgREST error (the database answered) is not a transport failure: it is not retried.
+  let pgCalls = 0;
+  const pgAdmin = {
+    rpc: () => { pgCalls++; return Promise.resolve({ data: null, error: { message: "permission denied", code: "42501" } }); },
+    from,
+  } as never;
+  let pgOutcome = "";
+  try { await runDispatch({ admin: pgAdmin, claimRetryMs: 0 } as any); pgOutcome = "resolved"; }
+  catch (e) { pgOutcome = (e as Error).message; }
+  ok("claim: a database error is not retried and still fails the run", pgCalls === 1 && pgOutcome === "claim outbox: permission denied",
+    `pgCalls=${pgCalls} outcome=${pgOutcome}`);
+}
+
 async function runDispatcherTests(ok: Ok) {
+  await runClaimRetryTests(ok);
   const t0 = Date.parse("2026-03-01T12:00:00Z");
   const state = {
     outbox: [{ meeting_id: MID, kind: "change", due_at: "x", owner_id: UID, org_id: ORG, visibility: "private", snapshot: null }] as any[],
