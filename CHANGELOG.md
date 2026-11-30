@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-30: Webhook outbox claim retries transport failures
+
+- `apps/marketing/lib/webhooks/dispatch.ts`: a transport failure (`TypeError: fetch failed`) on the `webhook_claim_outbox` RPC is retried, so one dropped connection to Supabase no longer aborts the whole `/api/cron/webhooks` run. A database error from the claim is still not retried and still fails the run.
+- Tests: `apps/marketing/test/api-v1.mts` adds two claim cases (transport failure retried and the run completes; database error not retried). The regression case failed before the patch.
+- Sentry issue LEDGEUR_WEB-B (164684014).
+
 ## 2026-11-26: undecodable import is not a Sentry issue
 
 - **A file the browser cannot decode is reported as the person's file, not a fault.** Sentry issue 162681221 (LEDGEUR_WEB-A, "That file could not be decoded") was filed as a critical error for a handled, expected case: the browser has no codec for the file.
