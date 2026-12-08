@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08: Standup meeting notes article
+
+- **New blog post `/blog/standup-meeting-notes`** ("Standup Meeting Notes That Keep Who Said What", keyword "standup meeting notes"), added to `apps/marketing/lib/posts/set-3.ts`. Covers keeping speaker attribution in standup notes with on-device transcription.
+- Published from `master`, the branch Helm7 builds (see `docs/DEPLOYMENT.md`). The commit was first pushed to `main`, which had diverged from `master`, so only this post commit was carried across.
+
 ## 2026-11-30: Webhook outbox claim retries transport failures
 
 - `apps/marketing/lib/webhooks/dispatch.ts`: a transport failure (`TypeError: fetch failed`) on the `webhook_claim_outbox` RPC is retried, so one dropped connection to Supabase no longer aborts the whole `/api/cron/webhooks` run. A database error from the claim is still not retried and still fails the run.
