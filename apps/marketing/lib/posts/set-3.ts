@@ -75,12 +75,12 @@ export const SET_3: Post[] = [
     description: "Otter, Fireflies, Fathom, Read.ai and local tools like Ledgeur all transcribe meetings differently. Here's a comparison across privacy, accuracy, price and features.",
     keyword: "meeting recording transcription software",
     date: "2026-06-20",
-    updated: "2026-11-10",
+    updated: "2026-12-09",
     readMins: 7,
     body: [
       { type: "p", text: "The meeting transcription market has exploded since 2022. There are now dozens of tools that join your calls, record, transcribe and summarise. Here's how the main categories compare." },
       { type: "h2", text: "Bot-based cloud notetakers" },
-      { type: "p", text: "Otter.ai, Fireflies.ai, Fathom, Read.ai and Avoma mostly work by having a bot join your calendar-linked meeting. The bot records, transcribes in the cloud and sends you a summary. These are the most polished experience: the bot handles consent banners, speaker ID, action item extraction and integrations with Slack, Notion and CRMs. Downside: audio is on their servers. Fireflies is not bot-only: its Chrome extension can record a Google Meet without a bot, as the Fireflies links below describe. Pricing ranges from free (with limits) to $20–$40/user/month." },
+      { type: "p", text: "Otter.ai, Fireflies.ai, Fathom, Read.ai and Avoma mostly work by having a bot join your calendar-linked meeting. The bot records, transcribes in the cloud and sends you a summary. These are the most polished experience: the bot handles consent banners, speaker ID, action item extraction and integrations with Slack, Notion and CRMs. Downside: audio is on their servers. Fireflies is not bot-only: its Chrome extension can record a Google Meet without a bot, as the Fireflies links below describe. Free plans exist for most of them. Otter’s Basic plan is free with 300 transcription minutes a month, and it lists Pro at $16.99 a user a month before its discounts. Fathom’s free plan has unlimited recordings and transcripts for individuals, and its paid per-user prices run from $15 to $20 a month depending on plan and billing. Fireflies prices per seat; check its pricing page for current figures." },
       { type: "h2", text: "Platform-native transcription" },
       { type: "p", text: "Zoom, Teams, Meet and Webex have built-in transcription. It is tightly integrated with the platform and often included in paid plans. Quality is generally good; summaries require a premium AI add-on (Zoom AI Companion, Microsoft Copilot). It does not work across platforms — if you use multiple video tools, you need platform-specific features for each." },
       { type: "h2", text: "Local on-device transcription (Ledgeur)" },
@@ -93,6 +93,13 @@ export const SET_3: Post[] = [
         "Pricing: Fireflies is per seat with a limited free tier. Otter is freemium with monthly minute caps. Ledgeur is free for one person with no minute caps, and you pay only to sync, share or connect an agent.",
         "Open source: Fireflies and Otter are closed source. Ledgeur is MIT-licensed and self-hostable, which suits anyone who needs to audit the code or run it inside their own network.",
       ] },
+      { type: "table", caption: "Where each tool records and what it costs, checked 2026-12-09 against each vendor's pricing page", headers: ["Tool", "How it joins a meeting", "Where audio is processed", "Free plan", "Paid price, per user"], rows: [
+        ["Otter.ai", "A bot joins Zoom, Teams and Google Meet", "Vendor cloud", "Basic: 300 transcription minutes a month", "Pro listed at $16.99 a month; Business listed at $30 a month. Annual rates are lower."],
+        ["Fireflies.ai", "A bot by default; the Chrome extension can record Google Meet without one", "Vendor cloud", "Free plan", "Per seat. Check fireflies.ai/pricing for current figures."],
+        ["Fathom", "A bot, or bot-free capture (in beta)", "Vendor cloud", "Unlimited recordings and transcripts for individuals", "Roughly $15 to $20 a month, by plan and billing."],
+        ["Zoom, Teams and Meet", "Built into the platform", "The platform vendor", "Often included in paid plans", "AI summaries need an add-on such as Zoom AI Companion or Microsoft Copilot."],
+        ["Ledgeur", "No bot: captures the meeting tab's audio in your browser", "Your device", "Free for one person, with no minute caps", "A paid tier only for sync, a shared library or an agent endpoint."],
+      ] },
       { type: "h2", text: "Which should you choose?" },
       { type: "ul", items: [
         "Maximum convenience + don't care about data: Fathom (free tier is generous) or Otter.ai.",
@@ -104,6 +111,8 @@ export const SET_3: Post[] = [
     sources: [
       { label: "Fireflies pricing", href: "https://fireflies.ai/pricing" },
       { label: "Fireflies Chrome extension (Google Meet without a bot)", href: "https://fireflies.ai/product/chrome-extension" },
+      { label: "Otter.ai pricing", href: "https://otter.ai/pricing" },
+      { label: "Fathom pricing", href: "https://fathom.ai/pricing" },
     ],
   },
   {

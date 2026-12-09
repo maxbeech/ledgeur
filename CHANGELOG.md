@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-09: Content lifecycle pass: two thin posts pruned, two pages refreshed
+
+- **Pruned** `/blog/ai-note-taker-privacy-guide` and `/blog/extract-action-items-from-meetings`, one impression each in 90 days. Both now 301 to the page that carries their question (`lib/redirects.ts`), and they leave the post registry, the guide clusters and the sitemap.
+- **Refreshed** `/blog/meeting-recording-transcription-software-compared`: a dated price and bot table, Otter and Fathom pricing checked against their pricing pages and cited, and the Fireflies price line now defers to its pricing page because its official page showed no prices.
+- **Refreshed** `/blog/meeting-notes-for-ai-agents`: quotes the 2026-07-28 MCP specification's consent and tool-trust principles, and sets out what a usable note contains.
+
 ## 2026-12-08: Standup meeting notes article
 
 - **New blog post `/blog/standup-meeting-notes`** ("Standup Meeting Notes That Keep Who Said What", keyword "standup meeting notes"), added to `apps/marketing/lib/posts/set-3.ts`. Covers keeping speaker attribution in standup notes with on-device transcription.

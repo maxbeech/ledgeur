@@ -317,8 +317,8 @@ export function runContentTests(ok: (name: string, cond: boolean, detail?: strin
   // does separate speakers in the browser, and Fireflies is not bot-only.
   const comparison = postBySlug("meeting-recording-transcription-software-compared");
   const comparisonText = JSON.stringify(comparison?.body);
-  ok("the software comparison is materially updated on 2026-11-10",
-    comparison?.updated === "2026-11-10", comparison?.updated);
+  ok("the software comparison is materially updated on 2026-12-09",
+    comparison?.updated === "2026-12-09", comparison?.updated);
   ok("the software comparison carries the merged Fireflies, Otter and Ledgeur section",
     comparisonText.includes("Fireflies, Otter and Ledgeur side by side"));
   ok("the software comparison no longer denies Ledgeur speaker separation",
@@ -328,6 +328,11 @@ export function runContentTests(ok: (name: string, cond: boolean, detail?: strin
   ok("the software comparison cites the Fireflies pricing and extension pages",
     (comparison?.sources ?? []).some((s) => s.href === "https://fireflies.ai/pricing")
       && (comparison?.sources ?? []).some((s) => s.href === "https://fireflies.ai/product/chrome-extension"));
+  ok("the software comparison has a sourced price and bot table (2026-12-09 refresh)",
+    (comparison?.body ?? []).some((block) => block.type === "table" && block.rows.some((row) => row[0] === "Otter.ai" && (row[4] ?? "").includes("$16.99")))
+      && (comparison?.sources ?? []).some((s) => s.href === "https://otter.ai/pricing")
+      && (comparison?.sources ?? []).some((s) => s.href === "https://fathom.ai/pricing"),
+    JSON.stringify((comparison?.body ?? []).filter((block) => block.type === "table")).slice(0, 200));
   ok("the merged Fireflies comparison no longer has a post of its own",
     !postBySlug("fireflies-vs-otter-vs-ledgeur"));
 
@@ -337,8 +342,14 @@ export function runContentTests(ok: (name: string, cond: boolean, detail?: strin
   // architecture path returns 404).
   const agentsPost = postBySlug("meeting-notes-for-ai-agents");
   const agentsText = JSON.stringify(agentsPost?.body);
-  ok("the agents article is materially updated on 2026-11-10",
-    agentsPost?.updated === "2026-11-10", agentsPost?.updated);
+  ok("the agents article is materially updated on 2026-12-09",
+    agentsPost?.updated === "2026-12-09", agentsPost?.updated);
+  ok("the agents article carries the 2026-07-28 MCP consent principle (2026-12-09 refresh)",
+    agentsText.includes("Hosts must obtain explicit user consent before exposing user data to a server and before invoking any tool")
+      && agentsText.includes("Building those consent and authorisation flows is the implementer"),
+    agentsText.slice(0, 120));
+  ok("the agents article says what a usable note contains (2026-12-09 refresh)",
+    agentsText.includes("each decision with its owner and review date"));
   ok("the agents article carries the merged MCP tool-boundary point",
     agentsText.includes("Over MCP, an agent can only discover and call the tools a server exposes"));
   ok("the agents article carries the merged narrow-tool decision and the privileged-account test",
