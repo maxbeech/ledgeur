@@ -100,7 +100,6 @@ export const GUIDES: readonly Guide[] = [
     cluster: [
       "best-ai-meeting-assistant-2026",
       "ai-meeting-summarizer-guide",
-      "extract-action-items-from-meetings",
       "getting-started-ai-meeting-notes",
       "how-to-choose-ai-meeting-recorder",
       "ai-meeting-notes-without-a-bot",
@@ -168,7 +167,6 @@ export const GUIDES: readonly Guide[] = [
     cluster: [
       "private-on-device-meeting-transcription",
       "whisper-in-the-browser-explained",
-      "ai-note-taker-privacy-guide",
       "offline-meeting-transcription",
       "self-hosted-meeting-notes-for-enterprise",
       "free-meeting-transcription-tools",
@@ -232,7 +230,6 @@ export const GUIDES: readonly Guide[] = [
     ],
     cluster: [
       "meeting-recording-transcription-software-compared",
-      "extract-action-items-from-meetings",
       "meeting-notes-best-practices",
       "product-team-decision-log-from-meetings",
       "meeting-notes-for-ai-agents",

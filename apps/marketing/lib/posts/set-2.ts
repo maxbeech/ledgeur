@@ -99,23 +99,6 @@ export const SET_2: Post[] = [
     ],
   },
   {
-    slug: "extract-action-items-from-meetings",
-    title: "How to Never Miss an Action Item From a Meeting",
-    description: "Action items vanish because nobody captured them in the moment. Here's a system — and an automatic way — to extract them every time.",
-    keyword: "ai meeting summary",
-    date: "2026-06-06",
-    readMins: 4,
-    body: [
-      { type: "p", text: "The most expensive part of a meeting isn't the hour — it's the commitments that get forgotten the moment it ends. A reliable action-item habit fixes that." },
-      { type: "h2", text: "Capture cues in real time" },
-      { type: "p", text: "Train yourself (and your tool) to flag phrases like 'I'll', 'we need to', 'let's', 'by Friday' and 'next step'. These almost always mark an action." },
-      { type: "h2", text: "Automate it" },
-      { type: "p", text: "Ledgeur scans the transcript for exactly these cues and pulls out a clean action-item list — even without an AI key, using a local summarizer. Add your own AI key for a sharper, owner-attributed version." },
-      { type: "h2", text: "Close the loop" },
-      { type: "p", text: "Export the action items to your task tracker the same day. Notes that never leave the doc don't change behaviour." },
-    ],
-  },
-  {
     slug: "meeting-notes-best-practices",
     title: "7 Meeting Notes Best Practices for 2026",
     description: "Practical, modern best practices for taking meeting notes that people actually read and act on.",
@@ -146,23 +129,6 @@ export const SET_2: Post[] = [
     sources: [
       { label: "Atlassian: effective meeting practices", href: "https://www.atlassian.com/team-playbook/plays/meetings" },
       { label: "Ledgeur meeting notes template", href: "https://www.ledgeur.com/templates/meeting-notes" },
-    ],
-  },
-  {
-    slug: "ai-note-taker-privacy-guide",
-    title: "Are AI Note Takers a Privacy Risk? A 2026 Guide",
-    description: "What AI note takers actually do with your meeting data, the real privacy risks, and how to get the benefits without the exposure.",
-    keyword: "ai notetaker",
-    date: "2026-06-05",
-    readMins: 6,
-    body: [
-      { type: "p", text: "AI note takers are genuinely useful — and a genuine privacy risk if you don't know where your audio goes. Here's what to check." },
-      { type: "h2", text: "What most tools do with your data" },
-      { type: "ul", items: ["Stream your meeting audio to their cloud via a bot", "Store transcripts and recordings on their servers", "Sometimes use your content to improve their models", "Require broad calendar and account permissions"] },
-      { type: "h2", text: "The questions to ask" },
-      { type: "ul", items: ["Where is my audio processed and stored?", "Is my content used for training?", "Can I delete everything, and is it really gone?", "Can I self-host or keep it on-device?"] },
-      { type: "h2", text: "The low-risk option" },
-      { type: "p", text: "On-device, open-source tools like Ledgeur don't upload your audio at all, so most of these risks simply don't apply. You get the AI benefits — transcripts and structured notes — while your meetings stay yours." },
     ],
   },
 ];

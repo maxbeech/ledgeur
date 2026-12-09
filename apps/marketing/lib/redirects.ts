@@ -46,6 +46,16 @@ export const CONSOLIDATED_REDIRECTS: readonly ContentRedirect[] = [
     to: "/blog/meeting-notes-for-ai-agents",
     reason: "Same AI-agent meeting-records cluster. The agents article had 10 impressions at position 12.6, the MCP guide 2 at position 6. Its tool-boundary material (narrow tools, caller identity, error paths, privileged-account testing) now sits in the agents article.",
   },
+  {
+    from: "/blog/ai-note-taker-privacy-guide",
+    to: "/blog/private-on-device-meeting-transcription",
+    reason: "Pruned on 2026-12-09: one impression at position 11 and no clicks in the 90 days to 2026-12-07. Same AI note-taker privacy question; the on-device article covers the same contrast between cloud notetakers that keep the audio and local transcription that does not upload it. The privacy pillar at /guides/private-meeting-transcription keeps the broad term.",
+  },
+  {
+    from: "/blog/extract-action-items-from-meetings",
+    to: "/blog/ai-meeting-summarizer-guide",
+    reason: "Pruned on 2026-12-09: one impression at position 10 and no clicks in the 90 days to 2026-12-07. The summarizer guide had 7 impressions at position 7.6 in the same window and already sits in the same pillar cluster, and it covers action items drawn from a transcript.",
+  },
 ];
 
 /** The shape next.config.ts hands to Next.js: a permanent 301 per merged path. */

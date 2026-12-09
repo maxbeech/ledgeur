@@ -346,7 +346,7 @@ export const SET_3: Post[] = [
       { type: "links", label: "Continue reading on Ledgeur", links: [
         { label: "understand private on-device meeting transcription", href: "/blog/private-on-device-meeting-transcription" },
         { label: "see how Whisper runs in the browser", href: "/blog/whisper-in-the-browser-explained" },
-        { label: "understand AI note taker privacy risks", href: "/blog/ai-note-taker-privacy-guide" },
+        { label: "understand AI note taker privacy risks", href: "/blog/private-on-device-meeting-transcription" },
         { label: "get AI meeting notes without a bot", href: "/blog/ai-meeting-notes-without-a-bot" },
         { label: "read Ledgeur’s security position", href: "/security" },
       ] },
