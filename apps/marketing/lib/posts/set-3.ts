@@ -114,6 +114,7 @@ export const SET_3: Post[] = [
     keyword: "meeting recording software",
     date: "2026-06-20",
     readMins: 5,
+    featuredImage: { src: "https://images.pexels.com/photos/8463165/pexels-photo-8463165.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200", alt: "Four colleagues in a meeting, seated in front of a laptop camera", photographer: "Kampus Production", sourceUrl: "https://www.pexels.com/photo/group-of-people-in-a-meeting-8463165/" },
     body: [
       { type: "p", text: "Meeting recording software is a broad category covering any tool that captures a meeting, generates a transcript, produces a summary or stores the output for future reference. It includes built-in platform features, third-party bot-based tools and local on-device tools." },
       { type: "h2", text: "The problem it solves" },
@@ -139,6 +140,7 @@ export const SET_3: Post[] = [
     keyword: "transcribe meeting minutes",
     date: "2026-06-20",
     readMins: 5,
+    featuredImage: { src: "https://images.pexels.com/photos/8463160/pexels-photo-8463160.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200", alt: "A colleague reading from papers at a conference table while the others listen", photographer: "Kampus Production", sourceUrl: "https://www.pexels.com/photo/colleagues-in-a-video-conference-8463160/" },
     body: [
       { type: "p", text: "Typing up meeting minutes from memory or rough notes is tedious and inaccurate. A better workflow: record the meeting, transcribe the audio with AI, then edit and format the output into minutes. Here is how to do it quickly." },
       { type: "h2", text: "Step 1: Record the audio" },

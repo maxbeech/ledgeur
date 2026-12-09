@@ -119,6 +119,7 @@ export const SET_1: Post[] = [
     keyword: "zoom transcription",
     date: "2026-06-11",
     readMins: 5,
+    featuredImage: { src: "https://images.pexels.com/photos/8463160/pexels-photo-8463160.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200", alt: "Colleagues on a video conference call, one presenting with papers while a laptop sits open on the table", photographer: "Kampus Production", sourceUrl: "https://www.pexels.com/photo/colleagues-in-a-video-conference-8463160/" },
     body: [
       { type: "p", text: "Zoom's own transcription is fine, but it requires the right plan and it stores transcripts in Zoom's cloud. Here's how to transcribe any Zoom call for free and keep the transcript entirely on your device." },
       { type: "h2", text: "Step 1 — Run Zoom in the browser" },
@@ -184,6 +185,7 @@ export const SET_1: Post[] = [
     keyword: "google meet transcription",
     date: "2026-06-10",
     readMins: 4,
+    featuredImage: { src: "https://images.pexels.com/photos/8463165/pexels-photo-8463165.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200", alt: "Four colleagues on a video call, speaking to a laptop camera", photographer: "Kampus Production", sourceUrl: "https://www.pexels.com/photo/group-of-people-in-a-meeting-8463165/" },
     body: [
       { type: "p", text: "Google Meet's transcription needs a paid Workspace tier and keeps transcripts in Google Drive. Ledgeur gives you a free alternative that runs in the same browser tab and keeps everything local." },
       { type: "h2", text: "Steps" },
