@@ -1,5 +1,10 @@
 # Changelog
 
+
+## 2026-12-10
+
+- Sentry logs quota: the console integration now forwards only `warn` and `error` to Sentry logs. `log` and `info` lines stay in the host logs. The previous setting sent every console line, which used up the shared monthly logs allowance.
+
 ## 2026-11-16: Contextely integration moves to Contextely v2
 
 Contextely v2 removes its v1 API with no compatibility shim. Coded against Contextely's tool catalogue (`src/lib/api/catalogue.ts`, snake_case). **Not yet checked against a live v2: that waits for the Contextely v2 cutover.** The edge functions are changed in the repo but not redeployed: deploy `contextely-connect` and `contextely-context` through the Supabase MCP at the cutover. No schema change.

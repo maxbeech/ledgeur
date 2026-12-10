@@ -14,7 +14,7 @@ export { scrubText, scrubLog, scrubEvent, scrubTransaction, scrubBreadcrumb } fr
 
 /** Forwards console output to Sentry Logs. */
 export function consoleLogging() {
-  return Sentry.consoleLoggingIntegration({ levels: ["log", "info", "warn", "error"] });
+  return Sentry.consoleLoggingIntegration({ levels: ["warn", "error"] });
 }
 
 /**

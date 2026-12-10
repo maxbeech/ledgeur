@@ -38,7 +38,7 @@ export function initSentry() {
   Sentry.init({
     ...sentryOptions(CONFIG),
     integrations: [
-      Sentry.consoleLoggingIntegration({ levels: ["log", "info", "warn", "error"] }),
+      Sentry.consoleLoggingIntegration({ levels: ["warn", "error"] }),
       Sentry.feedbackIntegration({
         colorScheme: "system",
         // Opened by our own "Send feedback" control; no floating Sentry button.
