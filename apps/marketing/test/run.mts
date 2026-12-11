@@ -25,6 +25,7 @@ import {
 } from "../lib/downloads.ts";
 import { SUPABASE, MIN_PASSWORD_LENGTH } from "../lib/site.ts";
 import { runContentTests } from "./content.mts";
+import { runTopicTests } from "./topics.mts";
 import { runSiteTests } from "./site.mts";
 import { runNoVercelTests } from "./no-vercel.mts";
 import { runSentryTests } from "./sentry.mts";
@@ -305,6 +306,7 @@ ok("/download is linked from the footer",
   readFileSync(new URL("../lib/site.ts", import.meta.url), "utf8").includes('"/download"'));
 
 runContentTests(ok);
+runTopicTests(ok);
 runNoVercelTests(ok);
 runSentryTests(ok);
 await runApiV1Tests(ok);

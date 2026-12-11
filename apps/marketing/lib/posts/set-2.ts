@@ -21,9 +21,9 @@ export const SET_2: Post[] = [
   },
   {
     slug: "whisper-in-the-browser-explained",
-    title: "How Whisper Runs in Your Browser (No Server Needed)",
-    description: "A plain-English explanation of how OpenAI's Whisper model runs entirely in the browser with WebGPU and WebAssembly — and why that's a big deal.",
-    keyword: "open source transcription",
+    title: "Whisper Web: How Whisper Runs in Your Browser",
+    description: "How OpenAI's Whisper model runs entirely in your browser with WebGPU and WebAssembly, in plain English, and why no server is needed.",
+    keyword: "whisper web",
     date: "2026-06-08",
     readMins: 6,
     body: [

@@ -8,7 +8,7 @@ import { PageHeader, Section } from "@/components/site/Chrome";
 import { CtaBlock } from "@/components/site/CtaBlock";
 
 export const metadata: Metadata = {
-  title: "Ledgeur blog: private meeting notes, transcription and speaker labels",
+  title: "Private meeting notes, transcription and speaker labels",
   description:
     "Every Ledgeur article in one place: how to transcribe Zoom and Meet calls, write meeting minutes, compare AI notetakers and keep recordings on your own device.",
   alternates: { canonical: `${SITE.url}/blog` },

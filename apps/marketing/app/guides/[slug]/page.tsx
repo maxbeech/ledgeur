@@ -7,6 +7,7 @@ import { SITE } from "@/lib/site";
 import { Card, Label } from "@ledgeur/ui/components";
 import { PageHeader, Section, SectionHead } from "@/components/site/Chrome";
 import { CtaBlock } from "@/components/site/CtaBlock";
+import { TopicLinks } from "@/components/site/TopicLinks";
 
 export function generateStaticParams() {
   return GUIDES.map((g) => ({ slug: g.slug }));
@@ -116,6 +117,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             </Link>
           ))}
         </div>
+        <TopicLinks href={`/guides/${guide.slug}`} title="Keep reading" limit={6} />
+
         <CtaBlock
           title="Try it on one real meeting"
           body="Free for one person, permanently. Nothing is uploaded, and no account is needed to record."

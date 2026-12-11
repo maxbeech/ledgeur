@@ -7,6 +7,7 @@ import { VALUE_PROPS, SITE } from "@/lib/site";
 import { Card } from "@ledgeur/ui/components";
 import { PageHeader, Section, SectionHead } from "@/components/site/Chrome";
 import { CtaBlock } from "@/components/site/CtaBlock";
+import { TopicLinks } from "@/components/site/TopicLinks";
 
 export function generateStaticParams() {
   return COMPETITORS.map((c) => ({ slug: c.slug }));
@@ -18,8 +19,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const competitor = competitorBySlug(slug);
   if (!competitor) return {};
-  const title = `${competitor.name} alternative — open source, and it never uploads your audio`;
-  const description = `Looking for a ${competitor.name} alternative? Ledgeur transcribes and separates speakers on your own device — no cloud upload, no bot in the call, free for individuals.`;
+  const title = `${competitor.name} alternatives: open source, no audio upload`;
+  const description = `Looking for a ${competitor.name} alternative or competitor? Ledgeur transcribes and separates speakers on your own device: no cloud upload, no bot in the call, free for individuals.`;
   return {
     title,
     description,
@@ -74,16 +75,13 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
           ))}
         </div>
 
-        <div className="mt-12">
-          <SectionHead kicker="Keep exploring" title="Related pages" />
-          <ul className="mt-6 space-y-2 text-base text-muted">
-            {COMPETITORS.filter((c) => c.slug !== competitor.slug).slice(0, 4).map((c) => (
-              <li key={c.slug}><Link href={`/alternatives/${c.slug}`} className="underline hover:text-ink-text">The open-source {c.name} alternative</Link></li>
-            ))}
-            <li><Link href="/open-source" className="underline hover:text-ink-text">Why Ledgeur is open source</Link></li>
-            <li><Link href="/guides/ai-meeting-assistant" className="underline hover:text-ink-text">What to look for in an AI meeting assistant</Link></li>
-          </ul>
-        </div>
+
+        <TopicLinks
+          href={`/alternatives/${competitor.slug}`}
+          title="Compare other tools"
+          limit={8}
+          extra={[{ href: "/open-source", label: "Why Ledgeur is open source" }]}
+        />
 
         <CtaBlock
           title={`Try the ${competitor.name} alternative`}

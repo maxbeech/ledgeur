@@ -5,6 +5,7 @@ import { PLATFORMS, platformBySlug } from "@/lib/platforms";
 import { SITE } from "@/lib/site";
 import { PageHeader, Section, SectionHead } from "@/components/site/Chrome";
 import { CtaBlock } from "@/components/site/CtaBlock";
+import { TopicLinks } from "@/components/site/TopicLinks";
 
 export function generateStaticParams() {
   return PLATFORMS.map((p) => ({ slug: p.slug }));
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const platform = platformBySlug(slug);
   if (!platform) return {};
-  const title = `${platform.name} transcription — free, private and on-device`;
+  const title = `${platform.name} transcription: free, private, on-device`;
   const description = `How to transcribe ${platform.name} meetings for free with Ledgeur. On-device transcription with the speakers separated — no bot joins the call, nothing is uploaded.`;
   return {
     title,
@@ -65,6 +66,8 @@ export default async function PlatformPage({ params }: { params: Promise<{ slug:
             </li>
           ))}
         </ol>
+
+        <TopicLinks href={`/transcribe/${platform.slug}`} title="More on transcribing meetings" limit={7} />
 
         <CtaBlock
           title={`Transcribe your next ${platform.name} call`}
