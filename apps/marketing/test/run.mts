@@ -26,6 +26,7 @@ import {
 import { SUPABASE, MIN_PASSWORD_LENGTH } from "../lib/site.ts";
 import { fetchWithTimeout, FetchTimeoutError } from "../lib/fetch-with-timeout.ts";
 import { runContentTests } from "./content.mts";
+import { runTopicTests } from "./topics.mts";
 import { runSiteTests } from "./site.mts";
 import { runNoVercelTests } from "./no-vercel.mts";
 import { runSentryTests } from "./sentry.mts";
@@ -352,6 +353,7 @@ ok("/download is linked from the footer",
 }
 
 runContentTests(ok);
+runTopicTests(ok);
 runNoVercelTests(ok);
 runSentryTests(ok);
 await runApiV1Tests(ok);

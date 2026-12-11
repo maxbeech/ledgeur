@@ -5,7 +5,7 @@ export const SET_3: Post[] = [
   {
     slug: "how-to-record-and-transcribe-meetings",
     title: "How to Record and Transcribe Meetings Automatically",
-    description: "You can record and transcribe meetings in three ways: built-in platform tools, cloud AI notetakers, or local tools. Here's how each option works and what to consider.",
+    description: "Three ways to record and transcribe meetings: built-in platform tools, cloud AI notetakers, or local tools. How each works and what to consider.",
     keyword: "record and transcribe meetings",
     date: "2026-06-20",
     readMins: 6,
@@ -53,7 +53,7 @@ export const SET_3: Post[] = [
   {
     slug: "transcribe-zoom-recordings-guide",
     title: "How to Transcribe a Zoom Recording After the Call",
-    description: "You can transcribe a Zoom recording using Zoom's built-in transcript, a local file transcription tool, or a third-party upload service. Here's how each method works.",
+    description: "Transcribe a Zoom recording with Zoom's built-in transcript, a local file transcription tool, or a third-party upload service. How each method works.",
     keyword: "transcribe zoom recording",
     date: "2026-06-20",
     readMins: 6,
@@ -72,7 +72,7 @@ export const SET_3: Post[] = [
   {
     slug: "meeting-recording-transcription-software-compared",
     title: "Meeting Recording and Transcription Software Compared",
-    description: "Otter, Fireflies, Fathom, Read.ai and local tools like Ledgeur all transcribe meetings differently. Here's a comparison across privacy, accuracy, price and features.",
+    description: "Otter, Fireflies, Fathom, Read.ai and local tools like Ledgeur transcribe meetings differently. Compared across privacy, accuracy, price and features.",
     keyword: "meeting recording transcription software",
     date: "2026-06-20",
     updated: "2026-11-10",
@@ -110,7 +110,7 @@ export const SET_3: Post[] = [
   {
     slug: "what-is-meeting-recording-software",
     title: "What Is Meeting Recording Software and Do You Need It?",
-    description: "Meeting recording software captures audio, video and transcripts of calls. Here's how it differs from video conferencing built-ins and when it adds real value.",
+    description: "Meeting recording software captures audio, video and transcripts of calls. How it differs from built-in conferencing tools and when it adds real value.",
     keyword: "meeting recording software",
     date: "2026-06-20",
     readMins: 5,
@@ -136,7 +136,7 @@ export const SET_3: Post[] = [
   {
     slug: "transcribe-meeting-minutes-guide",
     title: "How to Transcribe Meeting Minutes Quickly and Accurately",
-    description: "Transcribing meeting minutes from a recording is faster than writing from memory. Here's a workflow using AI transcription to produce clean, shareable meeting minutes.",
+    description: "Transcribing meeting minutes from a recording beats writing from memory. A workflow using AI transcription to produce clean, shareable minutes.",
     keyword: "transcribe meeting minutes",
     date: "2026-06-20",
     readMins: 5,
@@ -158,7 +158,7 @@ export const SET_3: Post[] = [
   {
     slug: "ai-meeting-summarizer-guide",
     title: "AI Meeting Summarizer: How It Works and What to Expect",
-    description: "AI meeting summarizers produce a structured recap from a transcript. Here's how LLM-based summarization works, what it gets right, and where it still makes mistakes.",
+    description: "AI meeting summarizers turn a transcript into a structured recap. How LLM-based summarization works, what it gets right, and where it still goes wrong.",
     keyword: "meeting summarizer ai",
     date: "2026-06-20",
     updated: "2026-09-25",
@@ -197,7 +197,7 @@ export const SET_3: Post[] = [
   {
     slug: "hipaa-compliant-meeting-notes",
     title: "HIPAA-Compliant Meeting Notes for Healthcare Teams",
-    description: "Meeting notes that include patient information may be PHI under HIPAA. Here's what that means for recording, transcription and storage of clinical team meetings.",
+    description: "Meeting notes that include patient information may be PHI under HIPAA. What that means for recording, transcribing and storing clinical team meetings.",
     keyword: "hipaa compliant meeting recording",
     date: "2026-06-20",
     readMins: 6,
@@ -220,7 +220,7 @@ export const SET_3: Post[] = [
   {
     slug: "meeting-notes-for-remote-teams",
     title: "Meeting Notes for Remote Teams: Best Practices",
-    description: "Remote teams depend on written meeting notes more than co-located ones. Here's how to structure notes, who owns them, and how to share them so everyone can act on them.",
+    description: "Remote teams rely on written meeting notes more than co-located ones. How to structure notes, who owns them, and how to share them so people can act.",
     keyword: "meeting notes remote work",
     date: "2026-06-20",
     updated: "2026-09-25",
@@ -259,7 +259,7 @@ export const SET_3: Post[] = [
   {
     slug: "how-to-choose-ai-meeting-recorder",
     title: "How to Choose the Best AI Meeting Recorder in 2026",
-    description: "The best AI meeting recorder depends on your platform, privacy needs and budget. Here's a decision framework covering privacy, accuracy, integrations and cost.",
+    description: "The best AI meeting recorder depends on your platform, privacy needs and budget. A decision framework covering privacy, accuracy, integrations and cost.",
     keyword: "best ai meeting recorder",
     date: "2026-06-20",
     readMins: 6,
@@ -284,7 +284,7 @@ export const SET_3: Post[] = [
   {
     slug: "getting-started-ai-meeting-notes",
     title: "Getting Started with AI for Meeting Notes",
-    description: "Adding AI to your meeting workflow takes 10 minutes to set up and can save hours per week. Here's a beginner's guide from setup to your first AI-generated meeting summary.",
+    description: "Adding AI to your meeting workflow takes about 10 minutes to set up. A beginner's guide from setup to your first AI-generated meeting summary.",
     keyword: "take meeting notes with ai",
     date: "2026-06-20",
     readMins: 5,
@@ -308,7 +308,7 @@ export const SET_3: Post[] = [
   {
     slug: "private-ai-notetaker-on-device",
     title: "Private AI Notetaker: How to Test One Before You Record",
-    description: "A private AI notetaker should keep audio and transcripts on your device. Here is a ten-minute test for that claim, with the model sizes and memory figures behind it.",
+    description: "A private AI notetaker should keep audio and transcripts on your device. A ten-minute test for that claim, with the model sizes and memory figures.",
     keyword: "private AI notetaker",
     category: "Academy",
     date: "2026-11-04",
@@ -374,8 +374,8 @@ export const SET_3: Post[] = [
   },
   {
     slug: "team-knowledge-base-from-meeting-records",
-    title: "A Team Knowledge Base From Meeting Records, Without a Cloud Index",
-    description: "Build a team knowledge base from meeting records that AI agents can query over MCP, with the limits you can count, the search gap you must plan for, and a test for what an agent can read.",
+    title: "A Team Knowledge Base From Meeting Records",
+    description: "Build a team knowledge base from meeting records that AI agents can query over MCP, with the limits you can count and a test for what an agent can read.",
     keyword: "team knowledge base ai",
     category: "Academy",
     date: "2026-11-10",
@@ -443,7 +443,7 @@ export const SET_3: Post[] = [
   {
     slug: "voice-recording-to-transcript-on-device",
     title: "Turn a Voice Recording Into a Transcript on Your Own Device",
-    description: "Turn a voice recording into a transcript on your own device. Check which formats import, what happens to the audio, and how to verify names and speakers before you share it.",
+    description: "Turn a voice recording into a transcript on your own device. Check which formats import, what happens to the audio, and how to verify speakers.",
     keyword: "voice recording to transcript",
     date: "2026-11-13",
     readMins: 7,

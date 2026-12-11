@@ -209,3 +209,40 @@ The same properties that make the product defensible make it citable:
   ~200/mo.
 - ⬜ The `/blog` posts still carry the older house voice in places. Worth a pass
   once there is data saying which of them anybody reads.
+
+## Search Console reality check and corrections (90 days to 2026-12-11)
+
+Search Console, `sc-domain:ledgeur.com`, 12 Sep to 10 Dec 2026: 23 clicks, 1,730 impressions. Keyword Planner, US, 12 months. These are small numbers, so read them as direction.
+
+**What the data says.**
+- `/alternatives/*` gives 853 impressions and 20 of the 23 clicks. Almost every click is a competitor-vs-competitor query ("sembly ai vs equal time", "avoma vs amberscript", "sembly ai vs rev ai") at positions 28 to 46, which the alternatives pages answer by accident. The head queries are weak: `fathom` 447 impressions (position 63 to 79), `avoma` 228, `otter-ai` 51.
+- Real demand for the alternatives head terms is small: "fathom alternatives" 90 a month, "otter alternative" 70, "avoma alternatives" 40, "avoma competitors" 10. The plural phrasing is what people type, and the old titles ("X alternative: open source, and it never uploads your audio") used the singular and ran to 70 characters.
+- "ai meeting assistant" (2,900 a month, 1,300 to 6,600 across the year) is the guide's head term; it sits at position 47 with 162 impressions.
+- "whisper web" is 2,900 a month. The Whisper-in-the-browser post gets 55 impressions at positions 6 to 18 on whisper phrasing but was targeting "open source transcription".
+- `/transcribe/slack-huddles` has 120 impressions at positions 17 to 21 ("slack huddles transcription", not measured by Planner). `/transcribe/*` is the only family with a top-25 position on a non-brand term.
+- "speaker diarization" is 880 a month; `/speaker-identification` has 15 impressions at position 89.
+- "alternative a fathom" (317 impressions at position 63) is a French or Spanish query landing on an English page. No localised page exists; see the sweep file.
+- Several templates and use-case pages show impressions for queries nobody searched (a standup page matched a long pasted sentence). Keyword Planner shows "user interview template" at 30 a month.
+
+**Corrections made.**
+- Alternatives pages: title is now `<Name> alternatives: open source, no audio upload` (60 characters or fewer), the description names "alternative or competitor", and the em dash is gone.
+- Transcribe pages: `<Platform> transcription: free, private, on-device` (the em dash is gone).
+- `whisper-in-the-browser-explained`: primary keyword "whisper web", title "Whisper Web: How Whisper Runs in Your Browser".
+- `/blog` index title no longer repeats the brand (it failed the existing test at 79 characters).
+- 15 blog descriptions over 155 characters were cut, and three titles over 60 shortened. `test/topics.mts` fails if any title passes 60 or description passes 155.
+
+**Internal links.** `lib/topics.ts` defines six clusters (choosing an assistant, platforms, privacy, notes and templates, use-case workflows, agents). Every blog post, alternatives page, transcribe page, use-case, template and guide shows its neighbours in ring order. Before this, every post ended with the same four "featured" links, so most of the 44 posts had no inbound link from another post. The alternatives pages listed only the first four competitors in the same order, so eight of twelve were linked from nowhere but the index.
+
+**Ownership.**
+
+| Primary keyword | Owner |
+|---|---|
+| ai meeting assistant | /guides/ai-meeting-assistant |
+| fathom alternatives | /alternatives/fathom |
+| otter ai alternatives | /blog/otter-ai-alternatives (the old `/alternatives/otter-ai` 301s here) |
+| avoma alternatives | /alternatives/avoma |
+| whisper web | /blog/whisper-in-the-browser-explained |
+| speaker diarization | /speaker-identification |
+| slack huddles transcription | /transcribe/slack-huddles |
+
+**Seasonality.** "ai meeting assistant" runs 1,300 in autumn and 6,600 in July; "fathom alternatives" rose from 50 to 210 between January and October. Judge in spring.

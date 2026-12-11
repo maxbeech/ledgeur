@@ -6,6 +6,7 @@ import { TEMPLATES, templateBySlug, templateMarkdown } from "@/lib/templates";
 import { Card, Label } from "@ledgeur/ui/components";
 import { PageHeader, Section, SectionHead } from "@/components/site/Chrome";
 import { CtaBlock } from "@/components/site/CtaBlock";
+import { TopicLinks } from "@/components/site/TopicLinks";
 
 export function generateStaticParams() {
   return TEMPLATES.map((t) => ({ slug: t.slug }));
@@ -115,6 +116,8 @@ export default async function TemplatePage({ params }: { params: Promise<{ slug:
             ))}
           </div>
         </div>
+
+        <TopicLinks href={`/templates/${t.slug}`} title="Keep reading" limit={6} />
 
         <CtaBlock
           title="Have it filled in instead"

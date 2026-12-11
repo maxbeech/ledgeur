@@ -38,7 +38,7 @@ export const SET_1: Post[] = [
   {
     slug: "best-ai-meeting-assistant-2026",
     title: "How to Choose an AI Meeting Assistant in 2026",
-    description: "A practical guide to picking an AI meeting assistant — what features matter, the privacy trade-offs of bots and cloud transcription, and how to compare them.",
+    description: "A practical guide to picking an AI meeting assistant: which features matter, the privacy trade-offs of bots and cloud transcription, and how to compare.",
     keyword: "ai meeting assistant",
     date: "2026-06-13",
     readMins: 7,
@@ -56,7 +56,7 @@ export const SET_1: Post[] = [
   },
   {
     slug: "otter-ai-alternatives",
-    title: "5 Otter.ai Alternatives Worth Trying (Including a Private One)",
+    title: "5 Otter.ai Alternatives, Including a Private One",
     description: "Otter.ai is popular but cloud-based with strict minute limits. Here are five alternatives, including a free, open-source, on-device option.",
     keyword: "otter ai alternatives",
     date: "2026-06-12",
@@ -144,7 +144,7 @@ export const SET_1: Post[] = [
   },
   {
     slug: "how-to-transcribe-microsoft-teams-meetings",
-    title: "How to Transcribe Microsoft Teams Meetings (No Teams Premium)",
+    title: "Transcribe Teams Meetings Without Teams Premium",
     description: "Transcribe Microsoft Teams meetings for free without a Teams Premium licence — on-device, private, and exportable to Markdown.",
     keyword: "microsoft teams transcription",
     date: "2026-06-11",

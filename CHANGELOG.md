@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-11: Link and keyword sweep (marketing)
+
+- Added topic clusters (`apps/marketing/lib/topics.ts`, `components/site/TopicLinks.tsx`). Blog posts, alternatives, transcribe, use-case, template and guide pages now link their cluster neighbours in ring order. All twelve alternatives pages are linked from at least three others; before, eight were linked from nowhere but the index.
+- Alternatives titles use the plural "alternatives" phrasing and fit 60 characters; transcribe titles drop the em dash; the `/blog` index title no longer repeats the brand.
+- `whisper-in-the-browser-explained` retargeted to "whisper web". Fifteen blog descriptions trimmed to 155 characters or fewer, three titles to 60 or fewer.
+- Added `test/topics.mts`, `docs/link-keyword-sweep-2026-12-11.md` (proposals) and a Search Console section in `docs/seo_geo_content_plan.md`.
+
 
 ## 2026-12-10
 

@@ -7,6 +7,7 @@ import { SITE } from "@/lib/site";
 import { Card } from "@ledgeur/ui/components";
 import { PageHeader, Section, SectionHead } from "@/components/site/Chrome";
 import { CtaBlock } from "@/components/site/CtaBlock";
+import { TopicLinks } from "@/components/site/TopicLinks";
 
 export function generateStaticParams() {
   return USE_CASES.map((u) => ({ slug: u.slug }));
@@ -75,6 +76,8 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
             <li><Link href="/blog/how-to-write-meeting-minutes" className="underline hover:text-ink-text">How to write meeting minutes</Link></li>
           </ul>
         </div>
+
+        <TopicLinks href={`/use-cases/${useCase.slug}`} title="Guides for this kind of meeting" limit={6} />
 
         <CtaBlock
           title={`Use Ledgeur for ${useCase.name.toLowerCase()}`}
