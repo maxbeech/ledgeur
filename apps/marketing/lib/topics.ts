@@ -55,7 +55,7 @@ export const TOPICS: Topic[] = [
     hub: "/guides/private-meeting-transcription",
     hrefs: [
       "/guides/private-meeting-transcription",
-      ...posts("private-on-device-meeting-transcription", "private-ai-notetaker-on-device", "ai-note-taker-privacy-guide", "offline-meeting-transcription", "whisper-in-the-browser-explained", "voice-recording-to-transcript-on-device", "webgpu-local-transcription-readiness", "hipaa-compliant-meeting-notes", "self-hosted-meeting-notes-for-enterprise", "meeting-recording-consent-checklist", "meeting-note-retention-policy", "private-board-meeting-notes"),
+      ...posts("private-on-device-meeting-transcription", "private-ai-notetaker-on-device", "offline-meeting-transcription", "whisper-in-the-browser-explained", "voice-recording-to-transcript-on-device", "webgpu-local-transcription-readiness", "hipaa-compliant-meeting-notes", "self-hosted-meeting-notes-for-enterprise", "meeting-recording-consent-checklist", "meeting-note-retention-policy", "private-board-meeting-notes"),
       "/security",
       "/open-source",
     ],
@@ -66,7 +66,7 @@ export const TOPICS: Topic[] = [
     hub: "/blog/meeting-notes-best-practices",
     hrefs: [
       "/blog/meeting-notes-best-practices",
-      ...posts("how-to-write-meeting-minutes", "transcribe-meeting-minutes-guide", "extract-action-items-from-meetings", "ai-meeting-summarizer-guide", "getting-started-ai-meeting-notes", "meeting-notes-for-remote-teams", "standup-meeting-notes", "meeting-transcript-quality-checklist", "speaker-label-review-for-meetings"),
+      ...posts("how-to-write-meeting-minutes", "transcribe-meeting-minutes-guide", "ai-meeting-summarizer-guide", "getting-started-ai-meeting-notes", "meeting-notes-for-remote-teams", "standup-meeting-notes", "meeting-transcript-quality-checklist", "speaker-label-review-for-meetings"),
       "/templates",
       ...TEMPLATES.map((t) => `/templates/${t.slug}`),
       "/speaker-identification",
