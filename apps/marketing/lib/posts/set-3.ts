@@ -447,6 +447,7 @@ export const SET_3: Post[] = [
     keyword: "voice recording to transcript",
     date: "2026-11-13",
     readMins: 7,
+    featuredImage: { src: "https://images.pexels.com/photos/8382280/pexels-photo-8382280.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200", alt: "Browser tab audio capture workflow with a recorder on a desk", photographer: "cottonbro studio", sourceUrl: "https://www.pexels.com/photo/a-man-using-a-recorder-8382280/" },
     category: "Academy",
     supportingKeywords: ["transcribe voice recording", "audio to transcript", "transcribe voice memos", "offline transcription", "speaker labels in transcripts", "private transcription", "m4a to text", "mp3 to transcript"],
     body: [

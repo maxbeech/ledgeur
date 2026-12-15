@@ -26,6 +26,7 @@ export const SET_2: Post[] = [
     keyword: "whisper web",
     date: "2026-06-08",
     readMins: 6,
+    featuredImage: { src: "https://images.pexels.com/photos/8382280/pexels-photo-8382280.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200", alt: "Browser tab audio capture workflow with a recorder on a desk", photographer: "cottonbro studio", sourceUrl: "https://www.pexels.com/photo/a-man-using-a-recorder-8382280/" },
     body: [
       { type: "p", text: "It used to be that speech-to-text required a server with a GPU. Now it can run in a browser tab. Here's how that became possible and what it unlocks." },
       { type: "h2", text: "The pieces" },

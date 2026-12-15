@@ -11,6 +11,7 @@ export const SET_1: Post[] = [
     date: "2026-06-14",
     updated: "2026-11-04",
     readMins: 8,
+    featuredImage: { src: "https://images.pexels.com/photos/8463160/pexels-photo-8463160.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200", alt: "Colleagues on a video conference call, one presenting with papers while a laptop sits open on the table", photographer: "Kampus Production", sourceUrl: "https://www.pexels.com/photo/colleagues-in-a-video-conference-8463160/" },
     body: [
       { type: "p", text: "Granola popularised the idea of an AI notepad that quietly listens to your meeting and turns your sparse notes into a polished summary. It's well-designed — but it's closed source, macOS-first, and it processes your meeting audio in its cloud. For a lot of people and most companies, that last point is a dealbreaker." },
       { type: "h2", text: "What an open-source Granola alternative should do" },
@@ -62,6 +63,7 @@ export const SET_1: Post[] = [
     date: "2026-06-12",
     updated: "2026-11-04",
     readMins: 6,
+    featuredImage: { src: "https://images.pexels.com/photos/8463165/pexels-photo-8463165.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200", alt: "Four colleagues on a video call, speaking to a laptop camera", photographer: "Kampus Production", sourceUrl: "https://www.pexels.com/photo/group-of-people-in-a-meeting-8463165/" },
     body: [
       { type: "p", text: "Otter.ai is one of the best-known meeting transcribers, but two things send people looking for alternatives: the monthly transcription-minute caps on lower tiers, and the fact that every recording lives in Otter's cloud." },
       { type: "h2", text: "What to look for in an alternative" },
@@ -150,6 +152,7 @@ export const SET_1: Post[] = [
     date: "2026-06-11",
     updated: "2026-11-04",
     readMins: 8,
+    featuredImage: { src: "https://images.pexels.com/photos/8463160/pexels-photo-8463160.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200", alt: "Colleagues on a video conference call, one presenting with papers while a laptop sits open on the table", photographer: "Kampus Production", sourceUrl: "https://www.pexels.com/photo/colleagues-in-a-video-conference-8463160/" },
     body: [
       { type: "p", text: "Teams' built-in transcription is gated behind licensing and stores everything in Microsoft 365. If you want a free, private transcript — or your IT policy forbids external notetaker clouds — here's a clean way to do it." },
       { type: "h2", text: "Use the Teams web app" },
