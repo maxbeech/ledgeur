@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-16: AI meeting assistant guide refreshed (marketing)
+
+- `/blog/best-ai-meeting-assistant-2026` (`apps/marketing/lib/posts/set-1.ts`) is materially revised. It now explains how an assistant gets into the call: standalone bots, browser-extension modes, and native notes in Google Meet (Take notes for me) and Zoom (meeting summary). Each claim is sourced to Google's and Zoom's own help pages.
+- The old copy offered self-hosting as a Ledgeur answer in its shortlist test. The repository does not document self-hosting, so that question is replaced with whether the code can be read (MIT-licensed).
+- Added a "Keep reading" block linking the Otter, Granola, no-bot, software comparison and Google Meet guides. The description is trimmed to 146 characters. The page's `updated` date is 2026-12-16.
+- Tests: `apps/marketing/test/content.mts` pins the update date, the cited help pages, the consent and colour-indicator claims, the removal of the self-hosting claim and the related-guide links.
+
 ## 2026-12-11: Link and keyword sweep (marketing)
 
 - Added topic clusters (`apps/marketing/lib/topics.ts`, `components/site/TopicLinks.tsx`). Blog posts, alternatives, transcribe, use-case, template and guide pages now link their cluster neighbours in ring order. All twelve alternatives pages are linked from at least three others; before, eight were linked from nowhere but the index.

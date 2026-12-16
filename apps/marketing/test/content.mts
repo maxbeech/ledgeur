@@ -379,4 +379,30 @@ export function runContentTests(ok: (name: string, cond: boolean, detail?: strin
     (noBot?.body ?? []).some((block) => block.type === "links"
       && block.links.some((l) => l.href === "/transcribe")
       && block.links.some((l) => l.href === "/blog/browser-tab-audio-for-meeting-notes")));
+
+  // The AI meeting assistant guide is refreshed against Google's and Zoom's own
+  // help pages (fetched 2026-12-16). Each check pins a claim that the sources
+  // support, and one that the old copy got wrong: it offered self-hosting as a
+  // Ledgeur answer, which the repository does not document.
+  const assistant = postBySlug("best-ai-meeting-assistant-2026");
+  const assistantBody = JSON.stringify(assistant?.body);
+  ok("the AI meeting assistant guide is materially updated on 2026-12-16",
+    assistant?.updated === "2026-12-16", assistant?.updated);
+  ok("the AI meeting assistant guide cites Google's and Zoom's own help pages",
+    (assistant?.sources ?? []).some((s) => s.href === "https://support.google.com/meet/answer/14754931")
+      && (assistant?.sources ?? []).some((s) => s.href === "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0058013"));
+  ok("the AI meeting assistant guide states Meet's notice and Workspace consent setting",
+    assistantBody.includes("a pencil icon appears on every screen")
+      && assistantBody.includes("off by default"));
+  ok("the AI meeting assistant guide states the Zoom host-only control and the colour indicator",
+    assistantBody.includes("only be started or stopped by the host or co-host")
+      && assistantBody.includes("changes colour"));
+  ok("the AI meeting assistant guide no longer offers self-hosting as a Ledgeur answer",
+    !assistantBody.toLowerCase().includes("self-host"), assistantBody.match(/.{40}self-host.{40}/i)?.[0] ?? "");
+  ok("the AI meeting assistant guide links to the related guides",
+    (assistant?.body ?? []).some((block) => block.type === "links"
+      && block.links.some((l) => l.href === "/blog/otter-ai-alternatives")
+      && block.links.some((l) => l.href === "/blog/meeting-recording-transcription-software-compared")));
+  ok("the AI meeting assistant guide does not link to a post that is not on the live site",
+    !assistantBody.includes("zoom-meeting-recorder-without-a-bot"));
 }
