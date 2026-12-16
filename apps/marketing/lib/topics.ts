@@ -46,7 +46,7 @@ export const TOPICS: Topic[] = [
     hrefs: [
       "/transcribe",
       ...PLATFORMS.map((p) => `/transcribe/${p.slug}`),
-      ...posts("how-to-transcribe-a-zoom-meeting", "transcribe-zoom-recordings-guide", "how-to-transcribe-microsoft-teams-meetings", "google-meet-transcription-guide", "how-to-record-and-transcribe-meetings", "browser-tab-audio-for-meeting-notes"),
+      ...posts("how-to-transcribe-a-zoom-meeting", "transcribe-zoom-recordings-guide", "how-to-transcribe-microsoft-teams-meetings", "google-meet-transcription-guide", "how-to-record-and-transcribe-meetings", "browser-tab-audio-for-meeting-notes", "zoom-meeting-recorder-without-a-bot"),
     ],
   },
   {
