@@ -66,7 +66,7 @@ export const TOPICS: Topic[] = [
     hub: "/blog/meeting-notes-best-practices",
     hrefs: [
       "/blog/meeting-notes-best-practices",
-      ...posts("how-to-write-meeting-minutes", "transcribe-meeting-minutes-guide", "extract-action-items-from-meetings", "ai-meeting-summarizer-guide", "getting-started-ai-meeting-notes", "meeting-notes-for-remote-teams", "standup-meeting-notes", "meeting-transcript-quality-checklist", "speaker-label-review-for-meetings"),
+      ...posts("how-to-write-meeting-minutes", "transcribe-meeting-minutes-guide", "extract-action-items-from-meetings", "ai-meeting-summarizer-guide", "getting-started-ai-meeting-notes", "meeting-notes-for-remote-teams", "standup-meeting-notes", "meeting-transcript-quality-checklist", "speaker-label-review-for-meetings", "meeting-notes-in-notion"),
       "/templates",
       ...TEMPLATES.map((t) => `/templates/${t.slug}`),
       "/speaker-identification",
