@@ -3,8 +3,8 @@
 import { readFileSync } from "node:fs";
 import { NextRequest } from "next/server";
 import { proxy } from "../proxy.ts";
-import { scrubText, scrubLog, scrubTransaction, scrubBreadcrumb, baseSentryOptions, beforeSendEvent, isFrameworkProbe } from "../lib/sentry-options.ts";
-import { captureServerError, captureServerMessage, captureRequestErrorUnlessProbe } from "../lib/observability.ts";
+import { scrubText, scrubLog, scrubTransaction, scrubBreadcrumb, baseSentryOptions, beforeSendEvent } from "../lib/sentry-options.ts";
+import { captureServerError, captureServerMessage } from "../lib/observability.ts";
 import { scrubText as edgeScrubText, scrubValue as edgeScrubValue, safeContext as edgeSafeContext } from "../../../supabase/functions/_shared/scrub.ts";
 import { scrubText as coreScrubText, scrubValue as coreScrubValue, safeContext as coreSafeContext } from "@ledgeur/core/sentry";
 
@@ -25,15 +25,18 @@ export function runSentryTests(ok: Ok) {
     baseSentryOptions.beforeSend === beforeSendEvent && baseSentryOptions.beforeSendTransaction === scrubTransaction && baseSentryOptions.beforeBreadcrumb === scrubBreadcrumb);
   ok("an ordinary event still goes through the scrubber", (beforeSendEvent({ message: "mail jo@example.com" }) as { message: string }).message === "mail [email]");
 
-  // --- scanner probes (LEDGEUR_WEB-6): a made-up Next-Action or an x-middleware-subrequest header
-  ok("a made-up Next-Action header is a probe", isFrameworkProbe({ "Next-Action": "cachefn" }));
-  ok("x-middleware-subrequest is a probe, whatever the header case", isFrameworkProbe({ "X-Middleware-Subrequest": "middleware:middleware" }) && isFrameworkProbe({ "x-middleware-subrequest": "x" }));
-  ok("a real server action id is not a probe", !isFrameworkProbe({ "next-action": "7f" + "a1".repeat(20) }));
-  ok("an ordinary request is not a probe", !isFrameworkProbe({ accept: "text/html", "user-agent": "Mozilla/5.0" }) && !isFrameworkProbe(undefined) && !isFrameworkProbe({}));
-  ok("beforeSend drops a probe event (request headers)", beforeSendEvent({ request: { headers: { Accept: "text/x-component", "Next-Action": "cachefn" } } }) === null);
-  ok("beforeSend drops a probe event (normalised request)", beforeSendEvent({ sdkProcessingMetadata: { normalizedRequest: { headers: { "x-middleware-subrequest": "1" } } } }) === null);
+  // --- scanner probes (LEDGEUR_WEB-6): only Next's own refusals go, never anything on a header alone
+  const action = (value: string, headers: Record<string, string>) => ({
+    exception: { values: [{ type: "Error", value }] },
+    request: { method: "POST", headers },
+    contexts: { nextjs: { route_type: "render" } },
+  });
+  for (const headers of [{ "x-middleware-subrequest": "middleware" }, { "next-action": "cachefn" }] as Record<string, string>[]) {
+    const named = Object.keys(headers)[0];
+    ok(`Next's refusals with ${named} are dropped`, beforeSendEvent(action("Failed to find Server Action.", headers)) === null && beforeSendEvent(action("Failed to parse body as FormData.", headers)) === null);
+    ok(`a real TypeError with ${named} still reports`, beforeSendEvent(action("Cannot read properties of undefined (reading 'id')", headers)) !== null);
+  }
   ok("beforeSend keeps a normal request error", beforeSendEvent({ request: { headers: { accept: "text/html" } }, message: "boom" }) !== null);
-  void captureRequestErrorUnlessProbe;
 
   // --- every init uses the shared options and forwards console output
   for (const file of ["instrumentation-client.ts", "sentry.server.config.ts", "sentry.edge.config.ts"]) {
@@ -47,7 +50,7 @@ export function runSentryTests(ok: Ok) {
   const cfg = read("../next.config.ts");
   ok("the tunnel path is randomised, not /monitoring", /tunnelRoute: true/.test(cfg));
   ok("next.config names the ledgeur_web project", /"ledgeur_web"/.test(cfg) && /"maxed-labs"/.test(cfg));
-  ok("instrumentation.ts exports onRequestError, minus scanner probes", /onRequestError = captureRequestErrorUnlessProbe/.test(read("../instrumentation.ts")));
+  ok("instrumentation.ts exports onRequestError", /onRequestError = Sentry\.captureRequestError/.test(read("../instrumentation.ts")));
   const proxySrc = read("../proxy.ts");
   const refused = proxy(new NextRequest("https://example.com/app", { method: "POST", headers: { "x-middleware-subrequest": "middleware" } }));
   const passed = proxy(new NextRequest("https://example.com/app"));

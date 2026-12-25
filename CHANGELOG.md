@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25: Scanner filter
+
+- Scanner errors are now filtered by the shared rule (`apps/marketing/lib/sentry-probe-noise.ts`). Before, any error on a request carrying the middleware exploit header or a made-up `Next-Action` id was dropped, so anybody could hide a fault by sending one. Now only Next.js's own refusals are dropped, on a page render or action, with no code of ours on top.
+
 ## 2026-12-25: A blocked model download is not filed as a fault (LEDGEUR_WEB-C)
 
 - When the speech model cannot be downloaded because the visitor's connection or firewall blocks it, the message is still shown, but no Sentry issue is raised. A runtime that fails to import still reports.
