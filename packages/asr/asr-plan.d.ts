@@ -39,4 +39,5 @@ export declare function langTier(lang: string): string;
 export declare function whisperLanguage(lang: string): string | null;
 export declare function langLabel(lang: string): string;
 export declare function buildLoadPlan(lang: string, caps?: { webgpu?: boolean }): AsrAttempt[];
+export declare function isDownloadBlocked(err: unknown): boolean;
 export declare function friendlyAsrError(err: unknown, opts?: { exhausted?: boolean }): string;

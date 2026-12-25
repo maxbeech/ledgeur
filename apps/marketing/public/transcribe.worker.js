@@ -21,10 +21,10 @@
 //   { status: "progress", file, progress }
 //   { status: "ready", attempt }
 //   { status: "result", id, text, chunks }   chunks: [{ text, start, end }]
-//   { status: "load-error", attempt, hasNext, message, friendly }
+//   { status: "load-error", attempt, hasNext, message, friendly, blocked }
 //   { status: "error", id, message }
 
-import { buildLoadPlan, friendlyAsrError, langTier, runtimeUrl, whisperLanguage } from "./asr-plan.js";
+import { buildLoadPlan, friendlyAsrError, isDownloadBlocked, langTier, runtimeUrl, whisperLanguage } from "./asr-plan.js";
 
 async function hasWebGpu() {
   try {
@@ -111,6 +111,7 @@ function postLoadError(err, attempt) {
     hasNext,
     message: err && err.message ? err.message : String(err),
     friendly: friendlyAsrError(err, { exhausted: !hasNext }),
+    blocked: isDownloadBlocked(err),
   });
 }
 

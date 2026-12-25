@@ -246,6 +246,19 @@ export function buildLoadPlan(lang, caps = {}) {
 }
 
 /**
+ * Did the visitor's connection drop or block a download? The whole message must
+ * be the browser's own fetch wording: a runtime that fails to import ("Failed to
+ * fetch dynamically imported module") could be a bad release of ours.
+ *
+ * @param {unknown} err
+ * @returns {boolean}
+ */
+export function isDownloadBlocked(err) {
+  const raw = String((err && /** @type {any} */ (err).message) || err || "").trim();
+  return /^(?:TypeError: )?(?:Failed to fetch|Load failed|NetworkError when attempting to fetch resource\.?)$/.test(raw);
+}
+
+/**
  * Turn a raw onnxruntime/transformers.js failure into something a person can
  * act on. The raw text is kept on a second line for support/bug reports —
  * never swallowed, so failures stay diagnosable.

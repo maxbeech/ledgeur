@@ -74,6 +74,20 @@ export async function runBrowserTests(ok: (name: string, cond: boolean, detail?:
     controller.dispose();
   }
 
+  // LEDGEUR_WEB-C: a blocked model download is the visitor's network, not a fault.
+  for (const blocked of [true, false]) {
+    FakeWorker.spawned = [];
+    const controller = new TranscriberController({}, {
+      spawn: () => new FakeWorker((w, msg) => {
+        if (msg.type === "load") w.emit({ status: "load-error", attempt: msg.attempt, hasNext: false, message: "raw", friendly: "Couldn't download.", blocked });
+      }) as unknown as Worker,
+    });
+    let error: unknown;
+    await controller.preload("en").catch((e: unknown) => { error = e; });
+    ok(`a ${blocked ? "blocked download is" : "broken model is not"} expected`, isExpectedClientError(error) === blocked);
+    controller.dispose();
+  }
+
   {
     FakeWorker.spawned = [];
     const controller = new TranscriberController({}, {

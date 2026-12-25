@@ -152,7 +152,9 @@ export class WorkerLadder {
             worker.terminate();
             if (this.worker === worker) this.worker = null;
             if (d.hasNext) tryAttempt(attempt + 1);
-            else reject(new Error(d.friendly || d.message));
+            // A blocked or dropped download is the visitor's network: shown to
+            // them, not filed as a fault (LEDGEUR_WEB-C).
+            else reject(new (d.blocked ? ExpectedClientError : Error)(d.friendly || d.message));
           }
         };
         worker.addEventListener("message", onMessage as EventListener);

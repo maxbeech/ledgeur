@@ -6,7 +6,7 @@
 
 import { readFileSync } from "node:fs";
 import {
-  buildLoadPlan, friendlyAsrError, normaliseLang, runtimeUrl, RUNTIMES, LANGS,
+  buildLoadPlan, friendlyAsrError, isDownloadBlocked, normaliseLang, runtimeUrl, RUNTIMES, LANGS,
   LANG_OPTIONS, SPOKEN_LANGUAGES, langTier, whisperLanguage, langLabel,
 } from "../asr-plan.js";
 import {
@@ -220,6 +220,11 @@ ok("the diarization plan is a synced asset", ASSETS.includes("diarize-plan.js"),
 const diarizeSrc = readFileSync(sourcePath("diarize.worker.js"), "utf8");
 ok("the diarization worker imports the shared plan", /from "\.\/diarize-plan\.js"/.test(diarizeSrc));
 ok("the diarization worker never posts audio anywhere", !/fetch\(|XMLHttpRequest|WebSocket/.test(diarizeSrc), "audio must never leave the device");
+
+// LEDGEUR_WEB-C: only the browser's own fetch wording counts as a blocked download.
+ok("a failed fetch is a blocked download", isDownloadBlocked(new TypeError("Failed to fetch")) && isDownloadBlocked("Load failed"));
+ok("a runtime that will not import is still a fault", !isDownloadBlocked("Failed to fetch dynamically imported module: https://cdn/x.js"));
+ok("the worker says which it was", /blocked: isDownloadBlocked\(err\)/.test(readFileSync(sourcePath("transcribe.worker.js"), "utf8")));
 
 console.log(`\n${pass} passed, ${fail} failed`);
 if (fail > 0) process.exit(1);

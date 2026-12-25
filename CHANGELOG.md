@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25: A blocked model download is not filed as a fault (LEDGEUR_WEB-C)
+
+- When the speech model cannot be downloaded because the visitor's connection or firewall blocks it, the message is still shown, but no Sentry issue is raised. A runtime that fails to import still reports.
+
 ## 2026-12-16: AI meeting assistant guide refreshed (marketing)
 
 - `/blog/best-ai-meeting-assistant-2026` (`apps/marketing/lib/posts/set-1.ts`) is materially revised. It now explains how an assistant gets into the call: standalone bots, browser-extension modes, and native notes in Google Meet (Take notes for me) and Zoom (meeting summary). Each claim is sourced to Google's and Zoom's own help pages.
